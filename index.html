@@ -282,7 +282,7 @@ document.addEventListener("touchend", () => {
     c.style.transform = "";
   });
 });
-  // Añadir botón de pedir por Instagram al abrir cualquier gorra
+  // Copiar mensaje automáticamente y abrir DM de Instagram
 const _origOpenP = typeof openP === "function" ? openP : null;
 if (_origOpenP) {
   window.openP = function (id) {
@@ -290,12 +290,19 @@ if (_origOpenP) {
     const box = document.querySelector("#pdc");
     if (!box || box.querySelector(".btn-ig-order")) return;
     const title = box.querySelector("h2, h3, .title")?.textContent?.trim() || "esta gorra";
+    const msg = `Hola! Me interesa pedir la gorra "${title}" de Double Caps`;
     const btn = document.createElement("a");
     btn.className = "btn-ig-order";
     btn.href = "https://ig.me/m/doublecaps.es";
     btn.target = "_blank";
     btn.rel = "noopener noreferrer";
     btn.textContent = `Pedir "${title}" por Instagram`;
+    btn.addEventListener("click", () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      btn.textContent = "¡Mensaje copiado! Pégalo en el DM...";
+    });
     box.appendChild(btn);
   };
 }
