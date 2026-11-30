@@ -146,6 +146,31 @@ nav.on{transform:none;visibility:visible}nav ul{flex-direction:column;gap:8px}na
 .hero h1 {
   animation: dcGoldGlow 3.2s ease-in-out infinite;
 }
+  /* Botón directo de pedido por Instagram */
+.btn-ig-order {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px 18px;
+  background: linear-gradient(135deg, #d4af37, #f5d76e);
+  color: #0b0b0b !important;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-ig-order:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(255, 215, 100, 0.5);
+}
 </style></head><body>
 <a class="sr" href="#tienda">Saltar al contenido</a>
 <header><div class="wrap bar">
@@ -257,4 +282,21 @@ document.addEventListener("touchend", () => {
     c.style.transform = "";
   });
 });
+  // Añadir botón de pedir por Instagram al abrir cualquier gorra
+const _origOpenP = typeof openP === "function" ? openP : null;
+if (_origOpenP) {
+  window.openP = function (id) {
+    _origOpenP(id);
+    const box = document.querySelector("#pdc");
+    if (!box || box.querySelector(".btn-ig-order")) return;
+    const title = box.querySelector("h2, h3, .title")?.textContent?.trim() || "esta gorra";
+    const btn = document.createElement("a");
+    btn.className = "btn-ig-order";
+    btn.href = "https://ig.me/m/doublecaps.es";
+    btn.target = "_blank";
+    btn.rel = "noopener noreferrer";
+    btn.textContent = `Pedir "${title}" por Instagram`;
+    box.appendChild(btn);
+  };
+}
 </script></body></html>
