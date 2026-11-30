@@ -112,45 +112,39 @@ nav.on{transform:none;visibility:visible}nav ul{flex-direction:column;gap:8px}na
 .card.touching::after {
   opacity: 1;
 }
-  /* Animación suave del escudo y destello en DOUBLE CAPS (PC y móvil) */
-@keyframes dcFloat {
+/* Giro 3D y brillo dorado limpio para el logo DC (PC y móvil) */
+@keyframes dcSpin3D {
   0%, 100% {
-    transform: translateY(0px);
-    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.25));
+    transform: perspective(700px) translateY(0px) rotateY(-28deg) rotateX(4deg);
   }
   50% {
-    transform: translateY(-6px);
-    filter: drop-shadow(0 0 20px rgba(255, 215, 100, 0.45));
+    transform: perspective(700px) translateY(-7px) rotateY(28deg) rotateX(-4deg);
   }
 }
 
-@keyframes titleShine {
-  0% {
-    background-position: -200% center;
+@keyframes dcGoldGlow {
+  0%, 100% {
+    text-shadow: 0 0 12px rgba(212, 175, 55, 0.18);
   }
-  65%, 100% {
-    background-position: 200% center;
+  50% {
+    text-shadow: 0 0 24px rgba(255, 215, 100, 0.48);
   }
 }
 
 .hero img,
 .hero .logo,
 .hero svg {
-  animation: dcFloat 3.6s ease-in-out infinite;
-  will-change: transform, filter;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  border-radius: 0 !important;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  animation: dcSpin3D 3.8s ease-in-out infinite;
 }
 
 .hero h1 {
-  background: linear-gradient(
-    110deg,
-    currentColor 35%,
-    #ffd764 50%,
-    currentColor 65%
-  );
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: titleShine 4.5s linear infinite;
+  animation: dcGoldGlow 3.2s ease-in-out infinite;
 }
 </style></head><body>
 <a class="sr" href="#tienda">Saltar al contenido</a>
