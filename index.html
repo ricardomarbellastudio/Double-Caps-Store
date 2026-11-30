@@ -112,6 +112,46 @@ nav.on{transform:none;visibility:visible}nav ul{flex-direction:column;gap:8px}na
 .card.touching::after {
   opacity: 1;
 }
+  /* Animación suave del escudo y destello en DOUBLE CAPS (PC y móvil) */
+@keyframes dcFloat {
+  0%, 100% {
+    transform: translateY(0px);
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.25));
+  }
+  50% {
+    transform: translateY(-6px);
+    filter: drop-shadow(0 0 20px rgba(255, 215, 100, 0.45));
+  }
+}
+
+@keyframes titleShine {
+  0% {
+    background-position: -200% center;
+  }
+  65%, 100% {
+    background-position: 200% center;
+  }
+}
+
+.hero img,
+.hero .logo,
+.hero svg {
+  animation: dcFloat 3.6s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.hero h1 {
+  background: linear-gradient(
+    110deg,
+    currentColor 35%,
+    #ffd764 50%,
+    currentColor 65%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: titleShine 4.5s linear infinite;
+}
 </style></head><body>
 <a class="sr" href="#tienda">Saltar al contenido</a>
 <header><div class="wrap bar">
