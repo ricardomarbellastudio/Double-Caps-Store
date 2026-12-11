@@ -20,7 +20,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 header{position:fixed;inset:0 0 auto;z-index:30;background:#090909;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .bar{height:64px;display:flex;align-items:center;gap:12px}
 .brand{font:400 24px Anton,sans-serif;letter-spacing:.08em;text-decoration:none;display:flex;align-items:center;gap:10px;text-transform:uppercase}
-.brand img{height:36px;width:auto;object-fit:cover;object-position:50% 24%;mix-blend-mode:screen}
+.brand img{height:36px;width:auto;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(circle,#000 54%,transparent 72%);mask-image:radial-gradient(circle,#000 54%,transparent 72%)}
 nav{margin-left:auto}nav ul{display:flex;gap:26px;list-style:none}
 nav a{text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);transition:color .2s;padding:8px 0}
 nav a:hover{color:var(--gold)}
