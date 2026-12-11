@@ -68,7 +68,7 @@ dialog[open]{animation:in .3s both}
 .b3{height:3px;background:var(--line);margin:12px auto 0;width:60%}.b3 i{display:block;height:100%;background:var(--gold)}
 @keyframes dcSpin3D{0%,100%{transform:perspective(700px) translateY(0) rotateY(-28deg) rotateX(4deg)}50%{transform:perspective(700px) translateY(-7px) rotateY(28deg) rotateX(-4deg)}}
 @keyframes dcGoldGlow{0%,100%{text-shadow:0 0 12px rgba(212,175,55,.18)}50%{text-shadow:0 0 24px rgba(255,215,100,.48)}}
-.hero img{background:transparent;mix-blend-mode:screen;filter:drop-shadow(0 0 14px rgba(201,162,74,.45)) contrast(1.08);transform-style:preserve-3d;animation:dcSpin3D 3.8s ease-in-out infinite}
+.hero img,.mark{background:transparent!important;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(circle,#000 54%,transparent 72%);mask-image:radial-gradient(circle,#000 54%,transparent 72%);transform-style:preserve-3d;animation:dcSpin3D 3.8s ease-in-out infinite}
 .hero h1{animation:dcGoldGlow 3.2s ease-in-out infinite}
 .btn-ig-order{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:13px 18px;background:linear-gradient(135deg,#d4af37,#f5d76e);color:#0b0b0b!important;font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:10px;box-shadow:0 4px 16px rgba(212,175,55,.35);transition:transform .15s,box-shadow .15s;cursor:pointer;border:0}
 .btn-ig-order:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(255,215,100,.5)}
