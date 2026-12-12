@@ -117,7 +117,7 @@ const ITEMS=[
 {id:"heaven-hats",brand:"Heaven Hats",name:"Heaven Hats",price:35,oldPrice:null,tag:"Nuevo",best:false,
  imgs:["gorras/modelo1-frente.jpeg","gorras/modelo1-lado.jpeg","gorras/modelo1-atras.jpeg","gorras/modelo1-lado izq.jpeg","gorras/modelo1-interior.jpeg"],
  specs:{Marca:"Heaven Hats",Envio:"España y Europa",Entrega:"24-72h",Estado:"Nueva"}},
-{id:"barba-hats-la-chrome",brand:"Barba Hats",name:"Barba Hats LA Chrome",price:40,oldPrice:null,tag:null,best:false,
+{id:"barba-hats-la-chrome",brand:"Barba Hats",name:"Barba Hats LA Chrome",price:40,oldPrice:null,tag:"SOLD OUT",soldOut:true,best:false,
  imgs:["gorras/modelo2-frente.jpeg","gorras/modelo2-lado.jpeg","gorras/modelo2-atras.jpeg","gorras/modelo2-interior.jpeg"],
  specs:{Marca:"Barba Hats",Envio:"España y Europa",Entrega:"24-72h",Estado:"Nueva"}},
 {id:"barba-hats-chrome-rose-gold",brand:"Barba Hats",name:"Barba Hats Chrome Rose Gold",price:40,oldPrice:null,tag:null,best:false,
@@ -126,7 +126,7 @@ const ITEMS=[
 {id:"bigg-boss-san-judas-tadeo",brand:"Bigg Boss",name:"Bigg Boss San Judas Tadeo",price:35,oldPrice:null,tag:"Top",best:true,
  imgs:["gorras/modelo4-frente.jpeg","gorras/modelo4-lado.jpeg","gorras/modelo4-atras.jpeg","gorras/modelo4-interior.jpeg"],
  specs:{Marca:"Bigg Boss",Envio:"España y Europa",Entrega:"24-72h",Estado:"Nueva"}},
-{id:"dandy-hats-x-hellstar",brand:"Dandy Hats x Hellstar",name:"Dandy Hats x Hellstar",price:40,oldPrice:null,tag:null,best:false,
+{id:"dandy-hats-x-hellstar",brand:"Dandy Hats x Hellstar",name:"Dandy Hats x Hellstar",price:40,oldPrice:null,tag:"SOLD OUT",soldOut:true,best:false,
  imgs:["gorras/modelo5-frente.jpeg","gorras/modelo5-lado.jpeg","gorras/modelo5-atras (2).jpeg","gorras/modelo5-interior.jpeg"],
  specs:{Marca:"Dandy Hats x Hellstar",Envio:"España y Europa",Entrega:"24-72h",Estado:"Nueva"}}
 ];
@@ -210,16 +210,18 @@ function openProduct(id){
       <dl>${Object.entries(item.specs).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
       <div class="btns">
         <button class="cta alt" type="button" id="btn360">Girar ángulos</button>
-        <a class="btn-ig-order" id="btnIgPedir" target="_blank" rel="noopener" href="${igLink(item)}">Pedir por Instagram</a>
+       <a class="btn-ig-order${item.soldOut?' is-soldout':''}" id="btnIgPedir" ${item.soldOut?'aria-disabled="true" tabindex="-1" style="opacity:.5;pointer-events:none;"':`target="_blank" rel="noopener" href="${iglink(item)}"`}>${item.soldOut?'SOLD OUT':'Pedir por Instagram'}</a>
       </div>
     </div>`;
   pdc.querySelectorAll("#pdThumbs img").forEach(th=>{
     th.addEventListener("click",()=>{document.getElementById("pdMain").src=th.dataset.src});
   });
   document.getElementById("btn360").addEventListener("click",()=>open360(item));
-  document.getElementById("btnIgPedir").addEventListener("click",async()=>{
-    const copiado=await copiarTexto(textoPedido);
-    mostrarAviso(copiado?"Mensaje copiado. Pégalo en Instagram si no entra solo.":"Abriendo Instagram...");
+ t.getElementById("btnIgPedir").addEventListener("click",async(e)=>{
+  if(item.soldOut){e.preventDefault();return;}
+  copiado=await copiarTexto(textoPedido);
+  arAviso(copiado?"Mensaje copiado. Pégalo en Instagram si no entra solo.":"Abriendo Instagram...");
+});
   });
   pd.showModal();
 }
